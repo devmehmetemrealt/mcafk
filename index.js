@@ -24,10 +24,10 @@ function connect() {
     console.log("Bot dünyaya doğdu ve çevrimiçi.");
   });
 
-  bot.on("kicked", reason => {
-    console.log("Sunucudan çıkarıldı:", reason);
-  });
-
+bot.on("kicked", (reason, loggedIn) => {
+  console.log("Atılma nedeni:", JSON.stringify(reason, null, 2));
+  console.log("Giriş tamamlandı mı?:", loggedIn);
+});
   bot.on("error", err => {
     console.log("Bağlantı hatası:", err.message);
   });
